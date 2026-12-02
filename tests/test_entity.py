@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from datetime import UTC, date, datetime, time, timedelta
 from unittest.mock import MagicMock
 
 import ollama
@@ -101,6 +103,40 @@ def test_convert_content_roundtrips_roles() -> None:
     )
     assert tool_result["role"] == MessageRole.TOOL.value
     assert '"state": "on"' in tool_result["content"]
+
+
+def test_convert_content_serializes_non_json_tool_result_slots() -> None:
+    """Date and time slots become strings while JSON values keep their types."""
+    data = {
+        "speech_slots": {
+            "time": time(9, 30),
+            "date": date(2026, 11, 27),
+            "datetime": datetime(2026, 11, 27, 9, 30, tzinfo=UTC),
+            "duration": timedelta(minutes=30),
+        },
+        "values": ["meeting", 1, 1.5, True, None],
+    }
+    if hasattr(llm, "ToolResult"):
+        result = {"result": llm.ToolResult(data=data)}
+    else:
+        result = {"tool_result": data}
+
+    message = _convert_content(
+        conversation.ToolResultContent(
+            agent_id="agent", tool_call_id="call-1", tool_name="get_calendar", **result
+        )
+    )
+
+    assert message["role"] == MessageRole.TOOL.value
+    assert json.loads(message["content"]) == {
+        "speech_slots": {
+            "time": "09:30:00",
+            "date": "2026-11-27",
+            "datetime": "2026-11-27 09:30:00+00:00",
+            "duration": "0:30:00",
+        },
+        "values": ["meeting", 1, 1.5, True, None],
+    }
 
 
 def test_message_history_counts_user_messages() -> None:
