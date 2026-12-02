@@ -100,7 +100,9 @@ def _convert_content(
             data = chat_content.result.data
         else:
             data = chat_content.tool_result
-        return ollama.Message(role=MessageRole.TOOL.value, content=json.dumps(data))
+        return ollama.Message(
+            role=MessageRole.TOOL.value, content=json.dumps(data, default=str)
+        )
     if isinstance(chat_content, conversation.AssistantContent):
         return ollama.Message(
             role=MessageRole.ASSISTANT.value,
