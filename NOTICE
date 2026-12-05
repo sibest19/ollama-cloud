@@ -1,0 +1,19 @@
+Ollama Cloud for Home Assistant
+Copyright (c) 2026 Simone A. (sibest19)
+
+Parts of ai_task.py, config_flow.py, conversation.py, entity.py, and models.py
+in custom_components/ollama_cloud are adapted from the Home Assistant Core
+Ollama integration:
+https://github.com/home-assistant/core/tree/dev/homeassistant/components/ollama
+
+The upstream code is copyright the Home Assistant Core contributors and is
+licensed under the Apache License, Version 2.0. The adaptations add Ollama
+Cloud authentication and configuration and adjust the conversation and AI Task
+behavior for the cloud service.
+
+A copy of the Apache license is provided in LICENSE-APACHE.
+https://www.apache.org/licenses/LICENSE-2.0
+
+This project also includes files adapted from the Home Assistant Integration
+Blueprint, copyright (c) 2019 - 2025 Joakim Sørensen (@ludeeus), under the MIT
+License. See LICENSE.
