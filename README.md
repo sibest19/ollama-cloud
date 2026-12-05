@@ -75,6 +75,13 @@ add credits at [ollama.com/settings](https://ollama.com/settings).
 Found a bug or want a feature? [Open an issue](https://github.com/sibest19/ollama-cloud/issues/new/choose).
 To work on the code, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+
+## License and attribution
+
+Ollama Cloud is available under the [MIT License](LICENSE). Portions adapted
+from Home Assistant Core are covered by the [Apache License 2.0](LICENSE-APACHE).
+See [NOTICE](NOTICE) for the upstream attribution.
+
 ---
 
 This project isn't affiliated with, endorsed by or sponsored by Ollama, Inc. Ollama and its logo

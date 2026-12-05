@@ -1,3 +1,5 @@
+# Adapted from Home Assistant Core's Ollama integration for Ollama Cloud.
+# Upstream license and attribution: see LICENSE-APACHE and NOTICE.
 """Config flow for Ollama Cloud integration."""
 
 from __future__ import annotations
