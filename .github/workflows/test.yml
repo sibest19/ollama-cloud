@@ -44,6 +44,7 @@ jobs:
       - name: Install requirements
         env:
           TARGET: ${{ matrix.homeassistant }}
+          UV_CONSTRAINT: constraints.test.txt
         run: |
           if [ "$TARGET" = pinned ]; then
             uv pip install -r requirements.test.txt

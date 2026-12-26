@@ -1,4 +1,5 @@
 -r requirements.txt
+-c constraints.test.txt
 
 # Keep in lockstep with the homeassistant pin in requirements.txt
 pytest-homeassistant-custom-component==0.13.367
